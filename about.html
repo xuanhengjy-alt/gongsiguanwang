@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>关于我们 - 企业官网</title>
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-container">
+            <a class="logo" href="/">
+                <img src="https://placehold.co/200x40?text=LOGO" alt="公司Logo" />
+                <span class="brand-text">深圳市九变文化有限公司</span>
+            </a>
+            <nav class="nav-menu" aria-label="主导航">
+                <a class="nav-item" href="index.html#home">首页</a>
+                <a class="nav-item" href="services.html">业务范围</a>
+                <a class="nav-item" href="news.html">新闻动态</a>
+                <a class="nav-item active" href="about.html">关于我们</a>
+                <a class="nav-item" href="contact.html">联系我们</a>
+            </nav>
+            <button class="hamburger" aria-label="展开菜单" aria-controls="mobile-drawer" aria-expanded="false"><span></span><span></span><span></span></button>
+        </div>
+        <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-hidden="true">
+            <nav class="mobile-menu">
+                <a class="mobile-item" href="index.html#home">首页</a>
+                <a class="mobile-item" href="services.html">业务范围</a>
+                <a class="mobile-item" href="news.html">新闻动态</a>
+                <a class="mobile-item" href="about.html">关于我们</a>
+                <a class="mobile-item" href="contact.html">联系我们</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <section class="section about" aria-label="关于我们">
+            <div class="container">
+                <h1 class="section-title">关于我们</h1>
+                <div class="about-wrap">
+                    <div class="about-intro reveal">
+                        <h3>公司介绍</h3>
+                        <p>我们专注企业服务领域，提供建筑资质、工商财税、知识产权与高新认证等一站式解决方案，以专业团队与标准化流程，助力客户高效合规发展。</p>
+                    </div>
+                    <ul class="timeline">
+                        <li class="timeline-item reveal"><span class="time">2018</span><span class="event">公司成立，聚焦建筑资质服务</span></li>
+                        <li class="timeline-item reveal"><span class="time">2020</span><span class="event">增设知识产权与高新认证业务</span></li>
+                        <li class="timeline-item reveal"><span class="time">2023</span><span class="event">覆盖华南多地，服务客户突破千家</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer" aria-label="页脚">
+        <div class="container footer-bottom">
+            <p>© <span id="year"></span> 深圳市九变文化有限公司. 保留所有权利。</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
+
+

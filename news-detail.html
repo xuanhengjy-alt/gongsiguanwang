@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>新闻详情 - 企业官网</title>
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-container">
+            <a class="logo" href="/">
+                <img src="https://placehold.co/200x40?text=LOGO" alt="公司Logo" />
+                <span class="brand-text">深圳市九变文化有限公司</span>
+            </a>
+            <nav class="nav-menu" aria-label="主导航">
+                <a class="nav-item" href="index.html#home">首页</a>
+                <a class="nav-item" href="services.html">业务范围</a>
+                <a class="nav-item active" href="news.html">新闻动态</a>
+                <a class="nav-item" href="about.html">关于我们</a>
+                <a class="nav-item" href="contact.html">联系我们</a>
+            </nav>
+            <button class="hamburger" aria-label="展开菜单" aria-controls="mobile-drawer" aria-expanded="false"><span></span><span></span><span></span></button>
+        </div>
+        <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-hidden="true">
+            <nav class="mobile-menu">
+                <a class="mobile-item" href="index.html#home">首页</a>
+                <a class="mobile-item" href="services.html">业务范围</a>
+                <a class="mobile-item" href="news.html">新闻动态</a>
+                <a class="mobile-item" href="about.html">关于我们</a>
+                <a class="mobile-item" href="contact.html">联系我们</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <section class="section" aria-label="新闻详情">
+            <div class="container">
+                <article id="news-detail" class="news-detail"></article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer" aria-label="页脚">
+        <div class="container footer-bottom">
+            <p>© <span id="year"></span> 深圳市九变文化有限公司. 保留所有权利。</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    (async function(){
+      const el = document.getElementById('news-detail');
+      const params = new URLSearchParams(location.search);
+      const id = params.get('id');
+      try {
+        const res = await fetch('data/news.json');
+        const data = await res.json();
+        const item = data.find(n => n.id === id) || data[0];
+        el.innerHTML = `
+          <h1 style="margin:0 0 8px;">${item.title}</h1>
+          <p class="news-meta" style="margin:0 0 16px;">${item.date} · ${item.category}</p>
+          <div style="margin: 12px 0 20px;">
+            <img src="${item.cover}" alt="${item.title}" style="width:100%;max-height:420px;object-fit:cover;border-radius:12px;" />
+          </div>
+          ${item.content.map(p => `<p style=\"color:#374151;line-height:1.8;\">${p}</p>`).join('')}
+        `;
+      } catch(e) { el.innerHTML = '<p>加载失败</p>'; }
+    })();
+    </script>
+</body>
+</html>
+
+

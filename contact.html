@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>联系我们 - 企业官网</title>
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-container">
+            <a class="logo" href="/">
+                <img src="https://placehold.co/200x40?text=LOGO" alt="公司Logo" />
+                <span class="brand-text">深圳市九变文化有限公司</span>
+            </a>
+            <nav class="nav-menu" aria-label="主导航">
+                <a class="nav-item" href="index.html#home">首页</a>
+                <a class="nav-item" href="services.html">业务范围</a>
+                <a class="nav-item" href="news.html">新闻动态</a>
+                <a class="nav-item" href="about.html">关于我们</a>
+                <a class="nav-item active" href="contact.html">联系我们</a>
+            </nav>
+            <button class="hamburger" aria-label="展开菜单" aria-controls="mobile-drawer" aria-expanded="false"><span></span><span></span><span></span></button>
+        </div>
+        <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-hidden="true">
+            <nav class="mobile-menu">
+                <a class="mobile-item" href="index.html#home">首页</a>
+                <a class="mobile-item" href="services.html">业务范围</a>
+                <a class="mobile-item" href="news.html">新闻动态</a>
+                <a class="mobile-item" href="about.html">关于我们</a>
+                <a class="mobile-item" href="contact.html">联系我们</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <section class="section contact" aria-label="联系我们">
+            <div class="container">
+                <h1 class="section-title">联系我们</h1>
+                <div class="contact-grid">
+                    <div class="contact-info reveal">
+                        <p>地址：广东省珠海市香洲区凤凰北路2099号5楼</p>
+                        <p>电话：<a href="tel:07566195175">0756-6195175</a>，<a href="tel:13267992922">13267992922</a></p>
+                        <p>工作时间：工作日 9:00–18:00</p>
+                    </div>
+                    <form id="contact-form" class="contact-form reveal" novalidate>
+                        <div class="form-row">
+                            <label for="name">姓名</label>
+                            <input id="name" name="name" type="text" placeholder="请输入您的姓名" required />
+                            <span class="error" aria-live="polite"></span>
+                        </div>
+                        <div class="form-row">
+                            <label for="phone">手机</label>
+                            <input id="phone" name="phone" type="tel" placeholder="请输入手机号码" required />
+                            <span class="error" aria-live="polite"></span>
+                        </div>
+                        <div class="form-row">
+                            <label for="message">需求</label>
+                            <textarea id="message" name="message" rows="4" placeholder="请简单描述您的需求"></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">提交咨询</button>
+                            <span class="form-result" role="status" aria-live="polite"></span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer" aria-label="页脚">
+        <div class="container footer-bottom">
+            <p>© <span id="year"></span> 深圳市九变文化有限公司. 保留所有权利。</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
+
+
